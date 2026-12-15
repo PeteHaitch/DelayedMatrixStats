@@ -46,7 +46,8 @@
   unlist(val, recursive = FALSE, use.names = useNames)
 }
 
-#' @importFrom DelayedArray currentViewport makeNindexFromArrayViewport
+#' @importFrom S4Arrays makeNindexFromArrayViewport
+#' @importFrom DelayedArray currentViewport
 .colWeightedMads_internal <- function(x, center, ..., useNames = TRUE) {
     if (!is.null(center) && length(center) != 1L) {
         block.env <- parent.frame(2)

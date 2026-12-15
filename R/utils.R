@@ -116,15 +116,15 @@ from_DelayedArray_to_simple_seed_class <- function(x, drop = FALSE,
   # TODO: Need a dim,RleArraySeed-method
   if (!is.data.frame(ans) && !is(ans, "RleArraySeed") &&
       !is(ans, "DataFrame")) {
-    ans <- DelayedArray:::set_dim(ans, dim(x))
+    ans <- S4Arrays:::set_dim(ans, dim(x))
   }
   ans <- .DelayedArray_execute_delayed_ops(ans, x@delayed_ops)
   # TODO: Need a dimnames,RleArraySeed-method
   if (!is(ans, "RleArraySeed")) {
-    ans <- DelayedArray:::set_dimnames(ans, dimnames(x))
+    ans <- S4Arrays:::set_dimnames(ans, dimnames(x))
   }
   if (drop) {
-    ans <- DelayedArray:::.reduce_array_dimensions(ans)
+    ans <- drop(ans)
   }
   ans
 }
@@ -264,7 +264,7 @@ get_Nindex_names_along <- function(Nindex, dimnames, along) {
     a_new_dim <- dim(a)
     if (is.null(a_new_dim)) {
       ## Restore the dim attribute.
-      a <- DelayedArray:::set_dim(a, a_dim)
+      a <- S4Arrays:::set_dim(a, a_dim)
     } else {
       ## Sanity check.
       stopifnot(identical(a_dim, a_new_dim))
@@ -279,22 +279,20 @@ get_Nindex_names_along <- function(Nindex, dimnames, along) {
 
 setMethod("subset_by_Nindex", "ANY",
           function(x, Nindex) {
-            DelayedArray:::subset_by_Nindex(x = x, Nindex = Nindex)
+            S4Arrays:::subset_by_Nindex(x = x, Nindex = Nindex)
           }
 )
 
 # TODO: Could simplify to subset_by_Nindex,ANY-method if
 #       `[`,RleArraySeed-method is defined, e.g., via
-#       DelayedArray:::to_linear_index() like in the below
+#       S4Arrays:::to_linear_index() like in the below
 setMethod("subset_by_Nindex", "SolidRleArraySeed",
           function(x, Nindex) {
             x_dim <- dim(x)
             x_dimnames <- dimnames(x)
-            i <- DelayedArray:::to_linear_index(Nindex = Nindex,
-                                                dim = x_dim)
+            i <- S4Arrays:::to_linear_index(Nindex = Nindex, dim = x_dim)
             rle <- x@rle[i]
-            dim <- DelayedArray:::get_Nindex_lengths(Nindex = Nindex,
-                                                     dim = x_dim)
+            dim <- S4Arrays:::get_Nindex_lengths(Nindex = Nindex, dim = x_dim)
             if (is.null(x_dimnames)) {
               dimnames <- x_dimnames
             } else {
