@@ -14,7 +14,7 @@
 #'
 #' `subset_by_Nindex()` is an internal generic function not aimed to be used
 #' directly by the user. It is basically an S4 generic for
-#' `DelayedArray:::subset_by_Nindex`.
+#' `S4Arrays:::subset_by_Nindex`.
 #'
 #' @param x An array-like object.
 #' @param Nindex An unnamed list of subscripts as positive integer vectors, one

@@ -1,8 +1,8 @@
 Package: DelayedMatrixStats
 Type: Package
 Title: Functions that Apply to Rows and Columns of 'DelayedMatrix' Objects
-Version: 1.35.0
-Date: 2025-01-09
+Version: 1.37.1
+Date: 2026-12-14
 Authors@R: c(person("Peter", "Hickey", role = c("aut", "cre"),
     email = "peter.hickey@gmail.com", comment = c(ORCID = "0000-0002-8153-6258")),
     person("Hervé", "Pagès", role = "ctb", email = "hpages.on.github@gmail.com"),
@@ -16,7 +16,6 @@ Description: A port of the 'matrixStats' API for use with DelayedMatrix objects
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Depends:
   MatrixGenerics (>= 1.15.1),
   DelayedArray (>= 0.31.7)
@@ -26,6 +25,7 @@ Imports:
   Matrix (>= 1.5-0),
   S4Vectors (>= 0.17.5),
   IRanges (>= 2.25.10),
+  S4Arrays,
   SparseArray (>= 1.5.19)
 Suggests:
   testthat,
@@ -40,3 +40,4 @@ VignetteBuilder: knitr
 URL: https://github.com/PeteHaitch/DelayedMatrixStats
 BugReports: https://github.com/PeteHaitch/DelayedMatrixStats/issues
 biocViews: Infrastructure, DataRepresentation, Software
+Config/roxygen2/version: 8.1.2

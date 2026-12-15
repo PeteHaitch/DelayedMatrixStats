@@ -31,7 +31,8 @@
   unlist(val, recursive = FALSE, use.names = useNames)
 }
 
-#' @importFrom DelayedArray currentViewport makeNindexFromArrayViewport
+#' @importFrom S4Arrays makeNindexFromArrayViewport
+#' @importFrom DelayedArray currentViewport
 .colCollapse_internal <- function(x, idxs, ..., useNames = TRUE) {
     block.env <- parent.frame(2)
     vp <- currentViewport(block.env)

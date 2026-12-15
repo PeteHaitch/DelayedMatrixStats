@@ -6,7 +6,7 @@
 ### Non-exported methods
 ###
 
-#' @importMethodsFrom DelayedArray t
+#' @importMethodsFrom S4Arrays t
 .DelayedMatrix_block_rowCollapse <- function(x, idxs, rows = NULL,
                                              ..., useNames = TRUE) {
   # Check input
@@ -32,7 +32,8 @@
   unlist(val, recursive = FALSE, use.names = useNames)
 }
 
-#' @importFrom DelayedArray currentViewport makeNindexFromArrayViewport
+#' @importFrom S4Arrays makeNindexFromArrayViewport
+#' @importFrom DelayedArray currentViewport
 .rowCollapse_internal <- function(x, idxs, ..., useNames = TRUE) {
     block.env <- parent.frame(2)
     vp <- currentViewport(block.env)
